@@ -1,5 +1,10 @@
 # Hear Yourself
 
+> [!IMPORTANT]
+> **This repo is archived.** Hear Yourself is now a [Raycast](https://www.raycast.com) extension, rewritten in Rust and TypeScript, and lives in [trenaryja/extensions](https://github.com/trenaryja/extensions/tree/main/packages/hear-yourself).
+>
+> The last release of this app still [downloads](https://github.com/trenaryja/hear-yourself/releases/latest) and works as described below, but won't get updates.
+
 A free, low-latency audio monitor for macOS. Hear your microphone through your speakers or headphones in real-time.
 
 **[Download for macOS →](https://github.com/trenaryja/hear-yourself/releases/latest)**
@@ -15,7 +20,7 @@ A free, low-latency audio monitor for macOS. Hear your microphone through your s
 xattr -d com.apple.quarantine "/Applications/Hear Yourself.app"
 ```
 
-> **Why is this necessary?** macOS Gatekeeper quarantines apps downloaded from the internet that aren't notarized with an Apple Developer certificate ($99/yr). This one command clears the flag safely. See [Roadmap](#roadmap) for a planned Homebrew Cask that will handle this automatically.
+> **Why is this necessary?** macOS Gatekeeper quarantines apps downloaded from the internet that aren't notarized with an Apple Developer certificate ($99/yr). This one command clears the flag safely.
 
 ## Features
 
@@ -49,14 +54,6 @@ Requires [uv](https://docs.astral.sh/uv/) and macOS (for the build toolchain).
 ## Why?
 
 The popular tool [LineIn](https://rogueamoeba.com/legacy/) was discontinued in 2017 and no longer works on modern macOS. Paid alternatives cost $50–120. This is a free, open-source replacement.
-
-## Roadmap
-
-- **Homebrew Cask** — `brew install --cask trenaryja/tap/hear-yourself` will install the app with no quarantine step required (Homebrew handles it automatically). Planned for a future release.
-- **Configurable hotkey** — The default ⌃⇧M is a reasonable choice but may conflict with other apps. A settings UI to bind any key combination and save it to preferences is planned.
-- **Liquid glass icons** — Replace the current flat SVG icons with a macOS 26-style liquid glass aesthetic. The menu bar "on" icon already renders in full color; the "off" icon uses macOS template rendering, which limits what's possible there, but the app icon and active state can be redesigned.
-- **Language rewrite exploration** — Evaluating Swift as a longer-term rewrite target. A native Swift app using `NSStatusBar` + `AVAudioEngine` would eliminate the PyInstaller bundle (~150MB → ~5MB), enable proper notarization (removing the `xattr` install step), and use first-party macOS APIs throughout.
-- **Raycast extension** — A native Raycast extension to toggle monitoring, switch devices, and adjust volume without opening the menu bar. Raycast extensions are built with React + TypeScript and published to the [Raycast Store](https://www.raycast.com/store). Requires the app to expose a CLI or IPC interface that the extension can talk to (`app.py` already supports `--cli` mode as a starting point).
 
 ## Attribution
 
